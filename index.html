@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ander B. — Chicago</title>
+<meta name="description" content="Portfolio of Ander B., a Chicago-based child performer.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+
+<!-- Open Graph: intentionally minimal; share image must not show the child's face at full resolution -->
+<meta property="og:title" content="Ander B. — Chicago">
+<meta property="og:description" content="Portfolio of a Chicago-based child performer.">
+<meta property="og:image" content="images/og-share.jpg">
+<meta property="og:type" content="website">
+
+<!-- Content Security Policy. Allows self + the Formspree endpoint only.
+     'unsafe-inline' kept on style/script because everything is inlined in this single artifact.
+     If/when you extract CSS+JS to external files, drop 'unsafe-inline' from both directives. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; form-action https://formspree.io; frame-ancestors 'none'; base-uri 'self';">
+<meta http-equiv="Referrer-Policy" content="no-referrer">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style>
+/* =========================================================
+   Ander B. — site styles (single-file build)
+   Built on the Ander B. Design System v1.0 tokens.
+   ========================================================= */
+
+/* ---- Self-hosted typography. Owner: drop subsetted .woff2 files into /fonts/ ----
+   Subset Latin + Latin-Ext (en/es/gl/eu/fil). U+0000–00FF, U+0100–024F, U+1E00–1EFF, U+2000–206F. */
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:"Inter";src:url("fonts/Inter-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Inter";src:url("fonts/Inter-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;}
+
+/* ---- Design tokens (mirrored from colors_and_type.css) ---- */
+:root{
+  --bg:#FAF7F2; --surface:#FFFFFF;
+  --ink:#1C1C1A; --ink-soft:#5A5A55; --muted:#8A877F;
+  --line:#E7E2D8;
+  --accent:#2F4A3A; --accent-soft:#C8D2C2; --warning:#B0533A;
+
+  --font-serif:"Fraunces","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --num-tabular:"tnum" 1,"lnum" 1;
+  --num-oldstyle:"onum" 1,"pnum" 1;
+
+  --fs-display:clamp(2.75rem,2rem + 3.4vw,4.5rem);
+  --fs-h1:clamp(2.25rem,1.6rem + 2.6vw,3.75rem);
+  --fs-h2:clamp(1.5rem,1.2rem + 1.4vw,2.25rem);
+  --fs-h3:clamp(1.125rem,1.05rem + 0.5vw,1.375rem);
+  --fs-body:1rem; --fs-small:0.875rem;
+  --fs-caption:0.8125rem; --fs-eyebrow:0.6875rem;
+
+  --lh-tight:1.1; --lh-snug:1.25; --lh-body:1.65; --lh-loose:1.7;
+  --tracking-eyebrow:0.08em; --tracking-wordmark:0.02em; --tracking-tight:-0.02em;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px;
+  --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+
+  --container:1200px; --gutter-d:40px; --gutter-m:20px;
+  --section-d:96px; --section-m:48px;
+
+  --hairline:1px solid var(--line);
+  --radius-1:2px; --radius-2:4px; --radius-pill:999px;
+
+  --dur-micro:150ms; --dur-default:250ms; --dur-entrance:400ms;
+  --ease-soft:cubic-bezier(0.2,0.8,0.2,1);
+}
+
+/* ---- Reset + base ---- */
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--font-sans);font-size:var(--fs-body);line-height:var(--lh-body);
+  font-feature-settings:var(--num-oldstyle);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  color:var(--ink);
+}
+h1,h2,h3,h4{font-family:var(--font-serif);font-weight:400;letter-spacing:var(--tracking-tight);line-height:var(--lh-tight);margin:0;color:var(--ink);}
+h1{font-size:var(--fs-h1);}
+h2{font-size:var(--fs-h2);line-height:var(--lh-snug);}
+h3{font-size:var(--fs-h3);line-height:var(--lh-snug);}
+p{margin:0 0 var(--s-4) 0;color:var(--ink);}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+a:hover{color:var(--ink);}
+button{font:inherit;cursor:pointer;}
+img{display:block;max-width:100%;height:auto;}
+
+/* ---- Eyebrow + caption utility ---- */
+.eyebrow{font-family:var(--font-sans);font-size:var(--fs-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--muted);font-weight:500;display:block;}
+.caption{font-size:var(--fs-caption);color:var(--muted);}
+.tabular{font-feature-settings:var(--num-tabular);}
+
+/* ---- Visually hidden ---- */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ---- Skip link ---- */
+.skip{position:absolute;left:var(--s-3);top:-44px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:var(--radius-1);font-size:var(--fs-small);z-index:100;transition:top var(--dur-micro) var(--ease-soft);}
+.skip:focus{top:var(--s-3);color:var(--bg);text-decoration:none;outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ---- Focus states (restyle, never remove) ---- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+/* ---- Container ---- */
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter-d);}
+@media (max-width:760px){.wrap{padding:0 var(--gutter-m);}}
+
+/* ===================== NAV ===================== */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid transparent;transition:background var(--dur-default) var(--ease-soft),border-color var(--dur-default) var(--ease-soft),padding var(--dur-default) var(--ease-soft);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s-5);padding:var(--s-4) var(--gutter-d);max-width:var(--container);margin:0 auto;transition:padding var(--dur-default) var(--ease-soft);}
+.nav.is-scrolled{background:rgba(250,247,242,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom-color:var(--line);}
+.nav.is-scrolled .nav-inner{padding-top:var(--s-3);padding-bottom:var(--s-3);}
+.mark{font-family:var(--font-serif);font-size:1.375rem;letter-spacing:var(--tracking-wordmark);color:var(--ink);text-decoration:none;line-height:1;}
+.mark .dot{font-style:italic;}
+
+/* Right cluster: text links + divider + CTA */
+.nav-right{display:flex;align-items:center;gap:var(--s-5);}
+.nav-links{display:flex;gap:var(--s-6);align-items:center;}
+.nav-links a{font-size:var(--fs-small);color:var(--ink-soft);text-decoration:none;letter-spacing:0.01em;transition:color var(--dur-micro) var(--ease-soft);position:relative;padding:6px 0;}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform var(--dur-default) var(--ease-soft);}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--ink);}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1);}
+.nav-divider{width:1px;height:18px;background:var(--line);align-self:center;}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:var(--fs-small);font-weight:500;letter-spacing:0.01em;padding:9px 18px;border-radius:var(--radius-1);border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;line-height:1;transition:background var(--dur-micro) var(--ease-soft),color var(--dur-micro) var(--ease-soft);}
+.nav-cta:hover,.nav-cta:focus-visible{background:var(--ink);color:var(--bg);}
+.nav-cta::after{display:none;}
+.nav-cta svg{width:13px;height:13px;transition:transform var(--dur-default) var(--ease-soft);}
+.nav-cta:hover svg{transform:translateX(2px);}
+
+.nav-toggle{display:none;width:40px;height:40px;background:transparent;border:0;align-items:center;justify-content:center;color:var(--ink);margin-left:auto;}
+.nav-toggle svg{width:22px;height:22px;}
+
+@media (max-width:760px){
+  .nav-inner{padding:var(--s-3) var(--gutter-m);}
+  .nav-toggle{display:inline-flex;}
+  .nav-right{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:var(--hairline);flex-direction:column;align-items:stretch;gap:0;padding:var(--s-4) var(--gutter-m) var(--s-5);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity var(--dur-default) var(--ease-soft),transform var(--dur-default) var(--ease-soft);}
+  .nav-right.open{opacity:1;transform:translateY(0);pointer-events:auto;}
+  .nav-links{flex-direction:column;align-items:stretch;gap:0;}
+  .nav-links a{padding:var(--s-3) 0;border-bottom:var(--hairline);}
+  .nav-links a::after{display:none;}
+  .nav-divider{display:none;}
+  .nav-cta{margin-top:var(--s-4);justify-content:center;padding:13px 22px;}
+}
+
+/* ===================== HERO ===================== */
+.hero{padding:var(--s-9) 0 var(--s-8);}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--s-8);align-items:center;}
+.hero h1{font-size:var(--fs-display);margin:var(--s-3) 0 var(--s-5);max-width:9ch;letter-spacing:-0.025em;}
+.hero h1 .dot{font-style:italic;}
+.hero .lede{color:var(--ink-soft);font-size:clamp(1rem,.95rem + .35vw,1.1875rem);line-height:1.6;max-width:42ch;margin-bottom:var(--s-6);}
+.hero .ctas{display:flex;gap:var(--s-3);flex-wrap:wrap;}
+.hero .availability{margin-top:var(--s-7);padding-top:var(--s-5);border-top:var(--hairline);color:var(--ink-soft);font-size:var(--fs-small);max-width:48ch;}
+.hero .availability .eyebrow{margin-bottom:var(--s-2);}
+
+.hero-photo{position:relative;aspect-ratio:4/5;border-radius:var(--radius-2);overflow:hidden;background:linear-gradient(160deg,#D9CFC1 0%,#B6A998 60%,#9C8E78 100%);}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+/* Runtime watermark — overlay on every displayed photograph. Note (file manifest): owner must ALSO bake a corner watermark into the JPEG itself. */
+.photo-mark::after{
+  content:"© 2026 Ander B.";
+  position:absolute;right:8px;bottom:8px;
+  font-family:var(--font-sans);font-size:10px;letter-spacing:0.06em;
+  color:rgba(255,255,255,.78);text-shadow:0 1px 2px rgba(0,0,0,.35);
+  pointer-events:none;
+}
+/* Anti-drag overlay; sits over the image, blocks save-as / drag */
+.photo-shield{position:absolute;inset:0;background:transparent;pointer-events:auto;-webkit-user-select:none;user-select:none;}
+
+@media (max-width:760px){
+  .hero{padding:var(--s-6) 0 var(--s-7);}
+  .hero-grid{grid-template-columns:1fr;gap:var(--s-6);}
+  .hero-photo{order:-1;aspect-ratio:4/5;}
+  .hero h1{max-width:none;}
+}
+
+/* ---- Buttons ---- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:var(--fs-small);font-weight:500;padding:13px 22px;border-radius:var(--radius-1);border:1px solid transparent;text-decoration:none;line-height:1;transition:background var(--dur-micro) var(--ease-soft),color var(--dur-micro) var(--ease-soft),border-color var(--dur-micro) var(--ease-soft);min-height:44px;}
+.btn-primary{background:var(--ink);color:var(--bg);}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--accent);color:var(--bg);}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--ink);}
+.btn-secondary:hover,.btn-secondary:focus-visible{background:var(--ink);color:var(--bg);}
+.btn svg{width:14px;height:14px;}
+
+/* ===================== SECTION ===================== */
+.section{padding:var(--section-d) 0;border-top:var(--hairline);}
+.section .eyebrow{margin-bottom:var(--s-3);}
+.section h2{font-size:var(--fs-h2);margin-bottom:var(--s-5);max-width:20ch;}
+.section .intro{color:var(--ink-soft);max-width:62ch;font-size:1.0625rem;line-height:1.65;}
+@media (max-width:760px){.section{padding:var(--section-m) 0;}}
+
+.two-col{display:grid;grid-template-columns:1fr 1.4fr;gap:var(--s-8);align-items:start;}
+.two-col-even{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8);align-items:start;}
+@media (max-width:760px){.two-col,.two-col-even{grid-template-columns:1fr;gap:var(--s-6);}}
+
+/* ---- About: photo + text layout ---- */
+.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:var(--s-8);align-items:start;}
+.about-photo{position:relative;aspect-ratio:4/5;border-radius:var(--radius-2);overflow:hidden;background:linear-gradient(160deg,#CFC4B0 0%,#A89A82 60%,#8C7E66 100%);}
+.about-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.about-photo .caption-strip{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:rgba(250,247,242,.92);background:linear-gradient(to top,rgba(28,28,26,.55) 0%,rgba(28,28,26,0) 100%);font-family:var(--font-sans);font-size:var(--fs-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;font-weight:500;}
+.about-text .eyebrow{margin-bottom:var(--s-3);}
+.about-text h2{margin-bottom:var(--s-5);}
+.about-text p{color:var(--ink);font-size:1.0625rem;line-height:1.65;margin-bottom:var(--s-4);}
+.about-text p:last-child{margin-bottom:0;}
+.about-text p + p{color:var(--ink-soft);}
+@media (max-width:880px){
+  .about-grid{grid-template-columns:1fr;gap:var(--s-6);}
+  .about-photo{max-width:480px;}
+}
+
+/* ---- Stat strip (About) ---- */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:var(--hairline);border-bottom:var(--hairline);margin-top:var(--s-7);font-feature-settings:var(--num-tabular);}
+.stat{padding:var(--s-5) var(--s-3);border-right:var(--hairline);}
+.stat:last-child{border-right:0;}
+.stat .k{display:block;font-size:var(--fs-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:6px;}
+.stat .v{font-family:var(--font-serif);font-size:1.25rem;color:var(--ink);line-height:1.2;}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(3,1fr);}
+  .stat:nth-child(3n){border-right:0;}
+  .stat:nth-child(-n+3){border-bottom:var(--hairline);}
+  .stat{padding:var(--s-4) var(--s-3);}
+}
+
+/* ===================== GALLERY ===================== */
+.gallery-meta{display:flex;justify-content:space-between;align-items:end;gap:var(--s-5);margin-bottom:var(--s-7);flex-wrap:wrap;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s-3);user-select:none;-webkit-user-select:none;}
+.tile{position:relative;border:0;padding:0;margin:0;background:transparent;border-radius:var(--radius-2);overflow:hidden;cursor:zoom-in;display:block;width:100%;transition:transform var(--dur-default) var(--ease-soft),filter var(--dur-default) var(--ease-soft);}
+.tile:hover{transform:scale(1.02);filter:brightness(1.03);}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+/* Varied aspect ratios for editorial rhythm (matches §4 spec: mix of 3:4, 4:5, 1:1, 4:3) */
+.tile.r-3x4{aspect-ratio:3/4;}
+.tile.r-4x5{aspect-ratio:4/5;}
+.tile.r-1x1{aspect-ratio:1/1;}
+.tile.r-4x3{aspect-ratio:4/3;grid-column:span 2;}
+@media (max-width:760px){.tile.r-4x3{grid-column:auto;aspect-ratio:4/3;}}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;}
+/* Placeholder gradients shown until the owner drops in real photos (kept warm + neutral, never gimmicky) */
+.tile.t1{background:linear-gradient(160deg,#D9CFC1,#B6A998);}
+.tile.t2{background:linear-gradient(160deg,#C8D2C2,#9FB29E);}
+.tile.t3{background:linear-gradient(160deg,#E7E2D8,#C7BFB1);}
+.tile.t4{background:linear-gradient(160deg,#CFC4B0,#A89A82);}
+.tile.t5{background:linear-gradient(160deg,#BFB3A1,#8C7E66);}
+.tile.t6{background:linear-gradient(160deg,#D2C9B7,#A99B7E);}
+.tile.t7{background:linear-gradient(160deg,#C4B8A4,#8E806B);}
+.tile.t8{background:linear-gradient(160deg,#D6CABC,#A0917C);}
+.tile.t9{background:linear-gradient(160deg,#CABE9F,#9E9272);}
+.tile.t10{background:linear-gradient(160deg,#D5C9B1,#A8997D);}
+
+/* ---- Lightbox ---- */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(28,28,26,.92);display:none;align-items:center;justify-content:center;padding:var(--s-5);}
+.lb.open{display:flex;animation:fade-in var(--dur-entrance) var(--ease-soft);}
+.lb-stage{position:relative;width:min(92vw,720px);max-height:90vh;display:flex;align-items:center;justify-content:center;}
+.lb-photo{position:relative;width:100%;max-height:88vh;aspect-ratio:4/5;border-radius:var(--radius-2);overflow:hidden;background:linear-gradient(160deg,#D9CFC1,#9C8E78);}
+.lb-photo img{width:100%;height:100%;object-fit:contain;background:#1c1c1a;}
+.lb-chev,.lb-close{position:absolute;width:44px;height:44px;border-radius:var(--radius-pill);border:1px solid rgba(250,247,242,.4);background:transparent;color:var(--bg);display:grid;place-items:center;transition:background var(--dur-micro) var(--ease-soft);}
+.lb-chev:hover,.lb-close:hover,.lb-chev:focus-visible,.lb-close:focus-visible{background:rgba(250,247,242,.12);outline:none;}
+.lb-chev{top:50%;transform:translateY(-50%);}
+.lb-chev.l{left:var(--s-4);}
+.lb-chev.r{right:var(--s-4);}
+.lb-close{top:var(--s-4);right:var(--s-4);}
+.lb-count{position:absolute;left:50%;bottom:var(--s-5);transform:translateX(-50%);color:rgba(250,247,242,.7);font-size:var(--fs-caption);letter-spacing:.04em;font-feature-settings:var(--num-tabular);}
+@keyframes fade-in{from{opacity:0;}to{opacity:1;}}
+
+/* ===================== LANGUAGES ===================== */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-6);}
+.chip{display:inline-flex;align-items:baseline;gap:var(--s-2);border:1px solid var(--line);border-radius:var(--radius-pill);padding:10px 20px;background:var(--surface);color:var(--ink);font-size:var(--fs-small);line-height:1.2;}
+.chip .name{font-weight:500;}
+.chip .desc{color:var(--muted);font-size:var(--fs-caption);letter-spacing:.02em;}
+
+/* ===================== SKILLS ===================== */
+.bullets{padding-left:0;list-style:none;margin:0;}
+.bullets li{position:relative;padding-left:1.5em;color:var(--ink-soft);line-height:1.7;margin-bottom:var(--s-2);}
+.bullets li::before{content:"";position:absolute;left:0;top:0.8em;width:14px;height:1px;background:var(--ink);}
+
+/* ===================== CONTACT ===================== */
+#contact{text-align:center;}
+#contact .eyebrow{margin-bottom:var(--s-3);}
+#contact h2{max-width:none;margin-left:auto;margin-right:auto;margin-bottom:var(--s-4);}
+.contact-rule{width:48px;height:1px;background:var(--ink);margin:0 auto var(--s-5);opacity:.85;}
+.contact-note{color:var(--ink-soft);max-width:54ch;font-size:1.0625rem;line-height:1.65;margin:0 auto var(--s-8);}
+.contact-card{max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-2);padding:clamp(28px, 5vw, var(--s-8));text-align:left;}
+.contact-card .card-eyebrow{display:block;text-align:center;font-family:var(--font-sans);font-size:var(--fs-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:var(--s-2);}
+.contact-card .card-title{text-align:center;font-family:var(--font-serif);font-size:var(--fs-h3);font-weight:500;letter-spacing:var(--tracking-tight);color:var(--ink);margin-bottom:var(--s-6);}
+.form{display:grid;gap:var(--s-4);max-width:none;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);}
+@media (max-width:560px){.form-row{grid-template-columns:1fr;}}
+.field{display:grid;gap:8px;}
+.field label{font-size:var(--fs-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--muted);font-weight:500;display:flex;align-items:baseline;gap:6px;}
+.field .req{color:var(--warning);}
+.field input,.field select,.field textarea{font:inherit;padding:13px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-1);color:var(--ink);width:100%;transition:border-color var(--dur-micro) var(--ease-soft), background-color var(--dur-micro) var(--ease-soft);min-height:44px;}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--muted);}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:var(--surface);}
+.field input:invalid:not(:placeholder-shown),.field textarea:invalid:not(:placeholder-shown){border-color:var(--warning);}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231C1C1A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1.5l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;}
+.field textarea{min-height:140px;resize:vertical;font-family:var(--font-sans);line-height:1.55;}
+.field .hint{font-size:var(--fs-caption);color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;}
+.field .err{font-size:var(--fs-caption);color:var(--warning);display:none;}
+.field.has-err .err{display:block;}
+.honeypot{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.form-actions{display:flex;flex-direction:column;align-items:center;gap:var(--s-3);margin-top:var(--s-5);padding-top:var(--s-5);border-top:var(--hairline);}
+.form-actions .btn-primary{min-width:220px;justify-content:center;}
+.form-actions .caption{color:var(--muted);}
+.form-foot{margin:var(--s-7) auto 0;color:var(--muted);font-size:var(--fs-caption);max-width:58ch;line-height:1.7;text-align:center;}
+
+/* ---- Thanks (shown when URL hash is #thanks) ---- */
+#thanks{display:none;padding:var(--s-7) var(--s-5);background:var(--accent-soft);border-radius:var(--radius-2);border:1px solid var(--accent-soft);margin:0 auto var(--s-7);max-width:640px;text-align:center;}
+#thanks:target{display:block;}
+#thanks h3{margin-bottom:var(--s-2);}
+#thanks p{color:var(--ink);margin-bottom:0;}
+
+/* ===================== FOOTER ===================== */
+.foot{border-top:var(--hairline);padding:var(--s-7) 0 var(--s-6);text-align:center;color:var(--muted);font-size:var(--fs-caption);}
+.foot .primary{color:var(--ink-soft);margin-bottom:var(--s-2);font-size:var(--fs-small);}
+.foot .secondary{color:var(--muted);font-size:var(--fs-caption);}
+
+/* ===================== ENTRANCE FADE ===================== */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity var(--dur-entrance) var(--ease-soft),transform var(--dur-entrance) var(--ease-soft);}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  html{scroll-behavior:auto;}
+  .lb.open{animation:none;}
+}
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =================== NAV =================== -->
+<header class="nav" id="nav" role="banner">
+  <div class="nav-inner">
+    <a class="mark" href="#top" aria-label="Ander B., home">Ander B<span class="dot">.</span></a>
+    <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div id="primary-nav" class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#languages">Languages</a>
+        <a href="#skills">Skills</a>
+      </nav>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a class="nav-cta" href="#contact">
+        <span>Contact</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- =================== HERO =================== -->
+  <section id="top" class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Chicago&nbsp;·&nbsp;Age&nbsp;2&nbsp;·&nbsp;Playing&nbsp;1.5–3&nbsp;·&nbsp;Non-Union</span>
+        <h1 id="hero-h">Ander B<span class="dot">.</span></h1>
+        <p class="lede">Ander is a curious, expressive two-year-old based in Chicago, growing up in a five-language household — English, Spanish, Filipino, Galician, and Basque — across a multiracial Filipino, Spanish, and Latin American background. Calm with strangers, quick to mimic, and at home in front of a lens, he's seeking representation for commercial print, broadcast, and select theatrical projects in the Midwest market.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#gallery">View gallery</a>
+          <a class="btn btn-secondary" href="#contact">Contact</a>
+        </div>
+        <div class="availability">
+          <span class="eyebrow">Status</span>
+          Currently seeking representation · Available for commercial print, broadcast, and theatrical submissions.
+        </div>
+      </div>
+      <figure class="hero-photo photo-mark" aria-label="Portrait of Ander B.">
+        <!-- Owner: replace src with images/hero.jpg once available. -->
+        <img src="images/hero.jpg" alt="Smiling toddler in soft natural light, portrait" width="800" height="1000" decoding="async" fetchpriority="high" onerror="this.style.display='none'">
+        <div class="photo-shield" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- =================== ABOUT =================== -->
+  <section id="about" class="section wrap reveal" aria-labelledby="about-h">
+    <div class="about-grid">
+      <figure class="about-photo photo-mark">
+        <!-- OWNER: replace with a calm, eye-level portrait. 1200×1500, JPEG q80, ≤180KB, baked corner watermark, EXIF stripped. -->
+        <picture>
+          <!-- <source srcset="images/about.webp" type="image/webp"> -->
+          <img src="images/about.jpg" alt="Toddler portrait in natural window light" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        </picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+        <figcaption class="caption-strip">Chicago · Natural light</figcaption>
+      </figure>
+
+      <div class="about-text">
+        <span class="eyebrow">About</span>
+        <h2 id="about-h">About Ander</h2>
+        <p>Ander is a two-year-old Chicagoan being raised in a household where five languages — English, Spanish, Filipino (Tagalog), Galician, and Basque — are part of daily life, the natural product of a Filipino, Spanish (Galician and Basque), and Latin American family. He reads as multiracial and ambiguously ethnic on camera, with warm brown eyes, dark hair, and the kind of unguarded expressiveness that doesn't perform.</p>
+        <p>He is comfortable with new adults, follows simple direction, holds eye contact, and travels easily. Ander has no professional credits yet and is currently seeking representation in the Chicago market for commercial print, broadcast, and theatrical submissions, including network episodic, premium cable, and national brand campaigns.</p>
+      </div>
+    </div>
+
+    <dl class="stats" aria-label="Quick stats">
+      <div class="stat"><dt class="k">Age</dt><dd class="v">2</dd></div>
+      <div class="stat"><dt class="k">Playing</dt><dd class="v">1.5–3</dd></div>
+      <div class="stat"><dt class="k">Height</dt><dd class="v">[OWNER: ____]</dd></div>
+      <div class="stat"><dt class="k">Weight</dt><dd class="v">[OWNER: ____]</dd></div>
+      <div class="stat"><dt class="k">Hair</dt><dd class="v">Dark Brown</dd></div>
+      <div class="stat"><dt class="k">Eyes</dt><dd class="v">Brown</dd></div>
+    </dl>
+  </section>
+
+  <!-- =================== GALLERY =================== -->
+  <section id="gallery" class="section wrap reveal" aria-labelledby="gallery-h">
+    <div class="gallery-meta">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h2 id="gallery-h">Portfolio</h2>
+        <!-- OWNER: update month/year on each refresh (every ~3 months recommended). -->
+        <p class="intro">Recent natural-light snapshots and lifestyle images. Updated [OWNER: Month Year].</p>
+      </div>
+    </div>
+
+    <!-- Gallery container. Right-click is disabled here (and ONLY here) via JS. -->
+    <div class="gallery" id="gallery-grid" role="list" aria-label="Photo gallery">
+      <!-- 10 tiles. Mixed aspect-ratios for editorial rhythm. -->
+      <button class="tile r-3x4 t1" type="button" role="listitem" data-idx="0" aria-label="Open photo 1 of 10">
+        <picture><!-- OWNER: <source srcset="images/gallery-01.webp" type="image/webp"> -->
+          <img src="images/gallery-01.jpg" alt="Toddler portrait, natural light" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        </picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-4x5 t2" type="button" role="listitem" data-idx="1" aria-label="Open photo 2 of 10">
+        <picture><img src="images/gallery-02.jpg" alt="Smiling toddler outdoors" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-1x1 t3" type="button" role="listitem" data-idx="2" aria-label="Open photo 3 of 10">
+        <picture><img src="images/gallery-03.jpg" alt="Child portrait, soft window light" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-4x3 t4" type="button" role="listitem" data-idx="3" aria-label="Open photo 4 of 10">
+        <picture><img src="images/gallery-04.jpg" alt="Toddler lifestyle, landscape orientation" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-3x4 t5" type="button" role="listitem" data-idx="4" aria-label="Open photo 5 of 10">
+        <picture><img src="images/gallery-05.jpg" alt="Candid toddler at home" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-4x5 t6" type="button" role="listitem" data-idx="5" aria-label="Open photo 6 of 10">
+        <picture><img src="images/gallery-06.jpg" alt="Toddler outdoors, three-quarter view" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-1x1 t7" type="button" role="listitem" data-idx="6" aria-label="Open photo 7 of 10">
+        <picture><img src="images/gallery-07.jpg" alt="Close-up portrait, eye contact" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-3x4 t8" type="button" role="listitem" data-idx="7" aria-label="Open photo 8 of 10">
+        <picture><img src="images/gallery-08.jpg" alt="Toddler walking in soft afternoon light" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-4x5 t9" type="button" role="listitem" data-idx="8" aria-label="Open photo 9 of 10">
+        <picture><img src="images/gallery-09.jpg" alt="Quiet portrait, neutral background" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+      <button class="tile r-1x1 t10" type="button" role="listitem" data-idx="9" aria-label="Open photo 10 of 10">
+        <picture><img src="images/gallery-10.jpg" alt="Smiling toddler, lifestyle image" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>
+        <span class="photo-shield" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =================== LANGUAGES =================== -->
+  <section id="languages" class="section wrap reveal" aria-labelledby="lang-h">
+    <span class="eyebrow">Languages</span>
+    <h2 id="lang-h">A multilingual household</h2>
+    <p class="intro">Ander is being raised in a multilingual home — a rare authentic asset for casting calls seeking multilingual or multicultural young children.</p>
+
+    <ul class="chips" aria-label="Languages spoken in the home">
+      <li class="chip"><span class="name">English</span><span class="desc">Primary</span></li>
+      <li class="chip"><span class="name">Spanish</span><span class="desc">Daily</span></li>
+      <li class="chip"><span class="name">Filipino (Tagalog)</span><span class="desc">Daily</span></li>
+    </ul>
+  </section>
+
+  <!-- =================== SKILLS & HERITAGE =================== -->
+  <section id="skills" class="section wrap reveal" aria-labelledby="skills-h">
+    <span class="eyebrow">Profile</span>
+    <h2 id="skills-h" class="vh">Skills and heritage</h2>
+
+    <div class="two-col-even">
+      <div>
+        <h3>Heritage</h3>
+        <p style="color:var(--ink-soft)">Filipino, Spanish (Galician and Basque), and Latin American heritage. Casting profile: multiracial, ambiguously ethnic, frequently reads Latino, Filipino, Mediterranean, or Pacific Islander.</p>
+      </div>
+      <div>
+        <h3>Personality &amp; strengths</h3>
+        <ul class="bullets">
+          <li>Comfortable around new people</li>
+          <li>Holds eye contact and follows simple direction</li>
+          <li>Calm in unfamiliar environments</li>
+          <li>Curious, expressive, and verbal</li>
+          <li>Enjoys imitation games and music</li>
+          <li>Travels well; experienced flier</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ============================================================
+    FUTURE / MODULAR SECTIONS — commented out, ready to enable.
+    Uncomment the relevant block when the listed trigger occurs.
+    Re-add the nav link in #primary-nav at the top of the file.
+    ============================================================
+
+    <!-- ENABLE WHEN: first booking is complete and credit is cleared by agent. -->
+    <!--
+    <section id="credits" class="section wrap reveal" aria-labelledby="credits-h">
+      <span class="eyebrow">Credits</span>
+      <h2 id="credits-h">Selected credits</h2>
+      <div class="table-wrap" role="region" aria-label="Credits table" tabindex="0">
+        <table class="credits">
+          <thead>
+            <tr><th>Year</th><th>Project</th><th>Role</th><th>Director / Casting</th><th>Type</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>[YEAR]</td><td>[PROJECT]</td><td>[ROLE]</td><td>[DIRECTOR / CASTING]</td><td>[TYPE]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    -->
+
+    <!-- ENABLE WHEN: first edited reel exists (≥30s, agency-approved). -->
+    <!--
+    <section id="reel" class="section wrap reveal" aria-labelledby="reel-h">
+      <span class="eyebrow">Reel</span>
+      <h2 id="reel-h">Reel</h2>
+      <div class="reel-wrap" style="position:relative;aspect-ratio:16/9;border-radius:var(--radius-2);overflow:hidden;background:#1c1c1a;">
+        <!-- Use YouTube privacy-enhanced mode (youtube-nocookie.com) or Vimeo with dnt=1. -->
+        <iframe src="https://www.youtube-nocookie.com/embed/REPLACE_ME?rel=0&modestbranding=1" title="Ander B. — reel" loading="lazy" allow="fullscreen; picture-in-picture" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+      </div>
+    </section>
+    -->
+
+    <!-- ENABLE WHEN: first published press mention or campaign release. -->
+    <!--
+    <section id="press" class="section wrap reveal" aria-labelledby="press-h">
+      <span class="eyebrow">Press</span>
+      <h2 id="press-h">Press &amp; campaigns</h2>
+      <div class="press-logos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--s-5);align-items:center;opacity:.85;">
+        <img src="images/press-logo-01.svg" alt="" loading="lazy">
+      </div>
+      <div class="press-quotes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s-5);margin-top:var(--s-7);">
+        <figure style="border:var(--hairline);border-radius:var(--radius-2);padding:var(--s-5);background:var(--surface);">
+          <blockquote style="font-family:var(--font-serif);font-size:1.25rem;line-height:1.4;margin:0;">"[PULL QUOTE]"</blockquote>
+          <figcaption class="caption" style="margin-top:var(--s-3);">[OUTLET], [YEAR]</figcaption>
+        </figure>
+      </div>
+    </section>
+    -->
+
+    <!-- ENABLE WHEN: first formal class or workshop with a credentialed coach is complete. -->
+    <!--
+    <section id="training" class="section wrap reveal" aria-labelledby="training-h">
+      <span class="eyebrow">Training</span>
+      <h2 id="training-h">Training</h2>
+      <ul class="bullets" style="columns:2;column-gap:var(--s-7);">
+        <li>[PROGRAM], [INSTRUCTOR], [YEAR]</li>
+      </ul>
+    </section>
+    -->
+
+  -->
+
+  <!-- =================== CONTACT =================== -->
+  <section id="contact" class="section wrap reveal" aria-labelledby="contact-h">
+    <span class="eyebrow">Inquiries</span>
+    <h2 id="contact-h">Get in touch</h2>
+    <div class="contact-rule" aria-hidden="true"></div>
+    <p class="contact-note">Representation, casting, and booking inquiries are welcomed. A parent or guardian responds to every message personally.</p>
+
+    <div id="thanks" role="status" aria-live="polite">
+      <h3>Thank you.</h3>
+      <p>Your message has been received. A reply will follow within 48 hours.</p>
+    </div>
+
+    <!--
+      OWNER: replace REPLACE_ME with your Formspree form ID.
+      1. Sign up at https://formspree.io (free tier).
+      2. Create a new form; copy its endpoint, e.g. https://formspree.io/f/abcd1234
+      3. Paste the ID below in place of REPLACE_ME.
+    -->
+    <div class="contact-card">
+      <span class="card-eyebrow">Send an inquiry</span>
+      <h3 class="card-title">Replies within 48 hours</h3>
+
+      <form class="form" id="contact-form" action="https://formspree.io/f/REPLACE_ME" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Ander B. — Website Inquiry">
+        <input type="hidden" name="_next" value="#thanks">
+        <!-- Honeypot — must remain empty. Bots typically fill it; submissions with it filled are silently dropped. -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="name-err" placeholder=" ">
+            <span class="err" id="name-err">Please enter your name.</span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-err" placeholder=" ">
+            <span class="err" id="email-err">Please enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="role">Your role <span class="req" aria-hidden="true">*</span></label>
+            <select id="role" name="role" required aria-describedby="role-err">
+              <option value="" disabled selected>Select one</option>
+              <option>Talent Agent</option>
+              <option>Manager</option>
+              <option>Casting Director</option>
+              <option>Casting Associate</option>
+              <option>Brand or Production</option>
+              <option>Other</option>
+            </select>
+            <span class="err" id="role-err">Please choose a role.</span>
+          </div>
+
+          <div class="field">
+            <label for="company">Company / agency <span class="hint">(optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" placeholder=" ">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required aria-describedby="message-err" placeholder=" "></textarea>
+          <span class="err" id="message-err">Please include a brief message.</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send inquiry</button>
+          <span class="caption">A parent or guardian will reply within 48 hours.</span>
+        </div>
+      </form>
+    </div>
+
+    <p class="form-foot">Inquiries are reviewed within 48 hours. Please do not send unsolicited attachments — links to project briefs are welcomed.</p>
+  </section>
+
+</main>
+
+<!-- =================== FOOTER =================== -->
+<footer class="foot" role="contentinfo">
+  <div class="wrap">
+    <div class="primary">Ander B<span class="dot" style="font-style:italic">.</span> · Chicago, IL · © <span id="yr">2026</span></div>
+    <div class="secondary">Site managed by parent/guardian. All images © family. Unauthorized use prohibited.</div>
+  </div>
+</footer>
+
+<!-- =================== LIGHTBOX =================== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-close" type="button" id="lb-close" aria-label="Close (Esc)">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+  <button class="lb-chev l" type="button" id="lb-prev" aria-label="Previous photo">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+  </button>
+  <div class="lb-stage">
+    <figure class="lb-photo photo-mark" id="lb-photo">
+      <img id="lb-img" src="" alt="" aria-live="polite">
+      <div class="photo-shield" aria-hidden="true"></div>
+    </figure>
+  </div>
+  <button class="lb-chev r" type="button" id="lb-next" aria-label="Next photo">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+  </button>
+  <div class="lb-count" id="lb-count" aria-live="polite">1 / 10</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---- Footer year ---- */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---- Sticky nav: shrink + hairline after 100px ---- */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){
+    if (window.scrollY > 100) nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---- Mobile nav toggle ---- */
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.getElementById('primary-nav');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---- Reveal on scroll (Intersection Observer) ---- */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {rootMargin: '0px 0px -10% 0px', threshold: 0.05});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---- Gallery: disable right-click + drag on gallery container only ---- */
+  var grid = document.getElementById('gallery-grid');
+  grid.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  grid.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+  /* ---- Lightbox ---- */
+  var tiles = Array.prototype.slice.call(grid.querySelectorAll('.tile'));
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var lbClose = document.getElementById('lb-close');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var lastFocus = null;
+  var idx = 0;
+
+  // Image sources for the lightbox, in tile order.
+  var sources = tiles.map(function(t, i){
+    var img = t.querySelector('img');
+    return {
+      src: img ? img.getAttribute('src') : '',
+      alt: img ? img.getAttribute('alt') : ('Photo ' + (i+1)),
+      cls: t.className // carry the placeholder gradient class
+    };
+  });
+
+  function openLb(i){
+    idx = i;
+    render();
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow = 'hidden';
+    lastFocus = document.activeElement;
+    lbClose.focus();
+    document.addEventListener('keydown', onKey);
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow = '';
+    document.removeEventListener('keydown', onKey);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function step(d){
+    idx = (idx + d + sources.length) % sources.length;
+    render();
+  }
+  function render(){
+    var s = sources[idx];
+    lbImg.setAttribute('src', s.src);
+    lbImg.setAttribute('alt', s.alt + ' — image ' + (idx+1) + ' of ' + sources.length);
+    // mirror the placeholder gradient so the empty state is still on-brand
+    var stage = document.getElementById('lb-photo');
+    stage.className = 'lb-photo photo-mark ' + (s.cls.match(/\bt\d+\b/) || [''])[0];
+    lbCount.textContent = (idx+1) + ' / ' + sources.length;
+  }
+
+  function onKey(e){
+    if (e.key === 'Escape') { closeLb(); return; }
+    if (e.key === 'ArrowLeft') { step(-1); return; }
+    if (e.key === 'ArrowRight') { step(1); return; }
+    if (e.key === 'Tab') {
+      // Focus trap: cycle between close / prev / next
+      var f = [lbClose, lbPrev, lbNext];
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      var next = e.shiftKey ? (i <= 0 ? f.length-1 : i-1) : (i === f.length-1 ? 0 : i+1);
+      f[next].focus();
+    }
+  }
+
+  tiles.forEach(function(t, i){
+    t.addEventListener('click', function(){ openLb(i); });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lbPrev.addEventListener('click', function(){ step(-1); });
+  lbNext.addEventListener('click', function(){ step(1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  // Disable right-click in the lightbox too
+  lb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  /* ---- Lightbox: touch swipe ---- */
+  var touchX = null;
+  lb.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (touchX == null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    touchX = null;
+  }, {passive:true});
+
+  /* ---- Contact form: client-side validation + honeypot ---- */
+  var form = document.getElementById('contact-form');
+  form.addEventListener('submit', function(e){
+    // Honeypot: if filled, silently drop (no submission, no error message)
+    var hp = form.querySelector('input[name="website"]');
+    if (hp && hp.value.trim() !== '') {
+      e.preventDefault();
+      // Pretend success silently — do not reveal the trap
+      window.location.hash = 'thanks';
+      form.reset();
+      return;
+    }
+
+    // Validate required fields
+    var ok = true;
+    ['name','role','email','message'].forEach(function(id){
+      var el = document.getElementById(id);
+      var wrap = el.closest('.field');
+      var bad = !el.value || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
+      wrap.classList.toggle('has-err', bad);
+      if (bad) ok = false;
+    });
+    if (!ok) {
+      e.preventDefault();
+      var firstBad = form.querySelector('.has-err input, .has-err select, .has-err textarea');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    // If endpoint not configured, prevent submit and warn (owner-only debug)
+    if (form.action.indexOf('REPLACE_ME') !== -1) {
+      e.preventDefault();
+      console.warn('[Ander B.] Formspree endpoint not configured — replace REPLACE_ME in <form action="…">.');
+      window.location.hash = 'thanks';
+      form.reset();
+    }
+  });
+  // Clear field error styling as the user types
+  form.addEventListener('input', function(e){
+    var wrap = e.target.closest('.field');
+    if (wrap) wrap.classList.remove('has-err');
+  });
+})();
+</script>
+
+<!--
+=============================================================================
+FILE MANIFEST — owner must supply these files in the same folder layout.
+All images: sRGB JPEG, quality 80, max edge 1200px, EXIF stripped,
+corner watermark "© [YEAR] Ander B." baked into the JPEG itself.
+A CSS watermark overlay is also applied at runtime as a second layer of
+defense, but it is NOT a substitute for the baked one — anything shown in
+a browser can be screenshot.
+-----------------------------------------------------------------------------
+  index.html                                — this file
+  favicon.svg                               — 32×32 SVG, ink "A" or monogram
+  images/hero.jpg                           — 960×1200 (4:5), JPEG q80, ≤180KB, watermarked, EXIF stripped
+  images/about.jpg                          — 960×1200 (4:5), JPEG q80, ≤180KB, watermarked, EXIF stripped (About section portrait)
+  images/og-share.jpg                       — 1200×630 (1.91:1), JPEG q80, ≤120KB; does NOT show face at full resolution
+  images/gallery-01.jpg                     — 900×1200 (3:4), JPEG q80, ≤160KB
+  images/gallery-02.jpg                     — 960×1200 (4:5), JPEG q80, ≤160KB
+  images/gallery-03.jpg                     — 1200×1200 (1:1), JPEG q80, ≤160KB
+  images/gallery-04.jpg                     — 1200×900  (4:3), JPEG q80, ≤180KB  (landscape, spans 2 columns on desktop)
+  images/gallery-05.jpg                     — 900×1200 (3:4)
+  images/gallery-06.jpg                     — 960×1200 (4:5)
+  images/gallery-07.jpg                     — 1200×1200 (1:1)
+  images/gallery-08.jpg                     — 900×1200 (3:4)
+  images/gallery-09.jpg                     — 960×1200 (4:5)
+  images/gallery-10.jpg                     — 1200×1200 (1:1)
+  fonts/Fraunces-Regular.woff2              — subset Latin + Latin-Ext, ~30–45KB
+  fonts/Fraunces-Italic.woff2               — subset Latin + Latin-Ext
+  fonts/Fraunces-SemiBold.woff2             — subset Latin + Latin-Ext (optional)
+  fonts/Inter-Regular.woff2                 — subset Latin + Latin-Ext, ~20–30KB
+  fonts/Inter-Medium.woff2                  — subset Latin + Latin-Ext
+  robots.txt                                — User-agent: *  /  Disallow: /
+
+OPTIONAL (recommended): also export WebP siblings for each gallery image
+(images/gallery-01.webp, etc.) and uncomment the <source> tag inside each
+<picture> for ~30–40% smaller payloads in supported browsers.
+
+PRIVACY VERIFICATION CHECKLIST — confirm before deploying:
+  [ ] Full surname appears NOWHERE on the rendered page, in <meta>, in <title>,
+      in alt text, in filenames, or in this HTML's source comments.
+  [ ] No date of birth, no exact age in years+months, no birth year as digit.
+  [ ] No home address, neighborhood, school, daycare, or family member names.
+  [ ] No exposed email or phone; only the form is contactable.
+  [ ] All images have EXIF stripped (run exiftool -all= images/*.jpg).
+  [ ] All images have a baked corner watermark.
+  [ ] OG share image (images/og-share.jpg) does not show face at full resolution.
+  [ ] /robots.txt is deployed at the site root and disallows all crawlers.
+  [ ] Formspree endpoint in <form action="…"> has been swapped from REPLACE_ME.
+=============================================================================
+-->
+
+</body>
+</html>
