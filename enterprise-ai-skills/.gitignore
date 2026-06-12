@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
+
+# build artifacts from test scripts
+mckinsey-charts/test_output.pptx
+
+# GIF source frames — only the assembled hero.gif is tracked
+assets/_gif_frames/
